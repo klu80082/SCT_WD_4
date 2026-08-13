@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="image/todo_logo.jpg" alt="Logo" class="logo">
+                <h1>TaskFlow</h1>
+            </div>
+            
+            <nav class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fa-solid fa-layer-group"></i> All Tasks
+                </button>
+                <button class="filter-btn" data-filter="pending">
+                    <i class="fa-regular fa-circle"></i> Pending
+                </button>
+                <button class="filter-btn" data-filter="completed">
+                    <i class="fa-regular fa-check-circle"></i> Completed
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2 id="current-view-title">All Tasks</h2>
+                <div class="date-display" id="current-date"></div>
+            </header>
+
+            <div class="task-input-wrapper trigger-style" id="add-task-trigger">
+                <div class="input-row" style="border: none; margin: 0; padding: 0; cursor: pointer;">
+                    <div class="input-icon" style="color: var(--primary-color);">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+                    <span class="trigger-text">Click here to add a new task...</span>
+                </div>
+            </div>
+
+            <div class="tasks-container">
+                <ul id="task-list" class="task-list">
+                    <!-- Tasks injected by JS -->
+                </ul>
+                <div id="empty-state" class="empty-state hidden">
+                    <i class="fa-regular fa-clipboard"></i>
+                    <p>No tasks found.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="add-modal" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>Create New Task</h3>
+                <button class="close-add-modal close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="add-form" class="modal-body">
+                <div class="form-group">
+                    <label for="new-task-text" class="modal-label">What do you want to do?</label>
+                    <input type="text" id="new-task-text" class="clean-input full-width input-large" placeholder="e.g. Riding a bike 🚲" required autocomplete="off">
+                </div>
+                
+                <div class="modal-datetime">
+                    <div class="form-group full-width">
+                        <label for="new-task-date" class="modal-label">Choose Date</label>
+                        <input type="date" id="new-task-date" class="clean-input full-width">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="new-task-time" class="modal-label">Choose Time</label>
+                        <input type="time" id="new-task-time" class="clean-input full-width">
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit full-width">Save Task</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>Edit Task</h3>
+                <button class="close-edit-modal close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="edit-form" class="modal-body">
+                <div class="form-group">
+                    <label for="edit-task-text" class="modal-label">Task Name</label>
+                    <input type="text" id="edit-task-text" class="clean-input full-width input-large" required>
+                </div>
+                <div class="modal-datetime">
+                    <div class="form-group full-width">
+                        <label for="edit-task-date" class="modal-label">Date</label>
+                        <input type="date" id="edit-task-date" class="clean-input full-width">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="edit-task-time" class="modal-label">Time</label>
+                        <input type="time" id="edit-task-time" class="clean-input full-width">
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit full-width">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
